@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#10110f">
+    <title>Reelwave — stories for everyone</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Reelwave home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>reelwave</span>
+        </a>
+        <div class="side-label">YOUR SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="side-link active" data-view="For you"><span class="nav-icon">⌂</span>For you</button>
+          <button class="side-link" data-view="Films"><span class="nav-icon">▣</span>Films</button>
+          <button class="side-link" data-view="Music"><span class="nav-icon">♫</span>Music</button>
+          <button class="side-link" data-view="My list"><span class="nav-icon">♡</span>My list</button>
+        </nav>
+        <div class="side-label library-label">YOUR LIBRARY</div>
+        <nav class="side-nav" aria-label="Your library">
+          <button class="side-link" data-view="Recently played"><span class="nav-icon">◷</span>Recently played</button>
+          <button class="side-link" data-view="Playlists"><span class="nav-icon">▤</span>Playlists</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="free-card">
+            <div class="free-icon">✳</div>
+            <strong>Good stuff. No price tag.</strong>
+            <span>Stream a growing library of films and sounds, always free.</span>
+            <button id="learnFree">How it works <span>↗</span></button>
+          </div>
+          <button class="profile-button"><span class="avatar">J</span><span><b>Jamie Parker</b><small>Free account</small></span><span class="more">···</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span>reelwave</div>
+          <div class="breadcrumb"><span>Explore</span><span class="crumb-dot">/</span><b id="currentView">For you</b></div>
+          <div class="top-actions">
+            <label class="search-box">
+              <span class="search-icon">⌕</span>
+              <input id="searchInput" type="search" placeholder="Search films, artists..." aria-label="Search films and artists">
+              <kbd>⌘ K</kbd>
+            </label>
+            <button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button>
+            <button class="top-avatar" aria-label="Your profile">J</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT FAVORITE IS HERE</p>
+              <h1>A little something<br><span>for your downtime.</span></h1>
+              <p class="welcome-copy">Great stories. Good sounds. All yours to explore.</p>
+            </div>
+            <div class="free-pill"><span>✳</span> 100% free to stream</div>
+          </section>
+
+          <section class="hero" aria-label="Featured film">
+            <div class="hero-image" aria-hidden="true"></div>
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+              <div class="hero-tags"><span class="tag-featured">OPEN MOVIE PROJECT</span><span class="tag-dot">•</span><span>CREATIVE COMMONS</span></div>
+              <h2>Big Buck<br>Bunny.</h2>
+              <p class="hero-desc">A giant rabbit, a sunny meadow, and a trio of tiny troublemakers. A beloved animated short, free to watch and share.</p>
+              <div class="hero-meta"><span>2008</span><span class="meta-separator"></span><span>Animation</span><span class="meta-separator"></span><span>10 min</span><span class="rating">CC BY 3.0</span></div>
+              <div class="hero-actions">
+                <button class="primary-button" id="heroPlay"><span class="button-play">▶</span> Play film</button>
+                <button class="secondary-button" id="heroInfo"><span>＋</span> More info</button>
+              </div>
+            </div>
+            <div class="hero-counter"><span>01</span><i></i><span>04</span><button aria-label="Next featured title">→</button></div>
+            <div class="hero-caption">BLENDER OPEN MOVIE <span>•</span> CC BY 3.0</div>
+          </section>
+
+          <section class="shelf-section" id="filmsSection">
+            <div class="section-heading">
+              <div><p class="section-kicker">OPENLY LICENSED. FREE TO WATCH.</p><h2>Films worth your evening <span>→</span></h2></div>
+              <a class="text-link" href="https://archive.org/details/opensource_movies" target="_blank" rel="noopener noreferrer">Explore open films <span>↗</span></a>
+            </div>
+            <div class="movie-grid" id="movieGrid"></div>
+          </section>
+
+          <section class="music-section" id="musicSection">
+            <div class="section-heading">
+              <div><p class="section-kicker">ARTIST-AUTHORIZED STREAMS</p><h2>Listen on SoundCloud <span>♫</span></h2></div>
+              <button class="text-link" data-view="Music">Explore music <span>↗</span></button>
+            </div>
+            <div class="music-panel">
+              <div class="music-intro">
+                <div class="music-artwork" aria-hidden="true"></div>
+                <div><span class="music-label">OFFICIAL EMBED PLAYER</span><h3>Creator-approved music</h3><p>Streams play through SoundCloud’s official player.</p></div>
+              </div>
+              <div class="soundcloud-embed" id="soundcloudEmbed"></div>
+              <div class="music-note"><span>♫</span><span>Only public SoundCloud tracks and playlists that creators allow to embed.</span><a href="https://soundcloud.com/search/sounds?q=Creative%20Commons" target="_blank" rel="noopener noreferrer">Find open tracks <b>↗</b></a></div>
+            </div>
+          </section>
+          <footer class="footer"><span>© 2025 Reelwave</span><span>Made for curious people <b>✳</b></span><div><a href="#about">About</a><a href="#help">Help</a><a href="#privacy">Privacy</a></div></footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="player-modal" id="playerModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close></div>
+      <section class="player-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" data-close aria-label="Close player">×</button>
+        <div class="video-wrap">
+          <div id="jwPlayer" class="jw-player" aria-label="JW Player" hidden></div>
+          <video id="filmPlayer" controls playsinline preload="metadata" hidden></video>
+        </div>
+        <div class="modal-info"><span class="section-kicker" id="modalLicense">OPEN LICENSE</span><h2 id="modalTitle">A little escape</h2><p id="modalDescription">Enjoy an openly licensed film.</p><a id="sourceLink" href="https://www.blender.org/about/projects/" target="_blank" rel="noopener noreferrer">Film details and license ↗</a></div>
+      </section>
+    </div>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
