@@ -11,8 +11,7 @@ GitHub sign-in is implemented in a Cloudflare Worker. The OAuth client secret an
 1. Install Node.js and Wrangler, then authenticate Cloudflare:
 
    ```sh
-gh api --method PATCH repos/Love-100/Reelwave \
-  -f homepage='https://well-being24x7.blogspot.com/2026/12/reelwave.html'
+'https://well-being24x7.blogspot.com/2026/12/reelwave.html'
 
    npx wrangler login
 
