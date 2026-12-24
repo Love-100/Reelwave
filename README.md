@@ -2,6 +2,8 @@
 
 A responsive, browser-based prototype for openly licensed films and official SoundCloud embeds.
 
+Website: [Reelwave](https://well-being24x7.blogspot.com/2026/12/reelwave.html)
+
 ## Run locally
 
 From this directory, start a static web server:
