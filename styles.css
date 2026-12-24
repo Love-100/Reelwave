@@ -47,7 +47,7 @@ a { color: inherit; text-decoration: none; }
 .free-card > span { color: #9fa298; font-size: 10px; line-height: 1.6; }
 .free-card button { border: 0; background: none; color: var(--green); text-align: left; padding: 12px 0 0; font-size: 10px; font-weight: 700; cursor: pointer; }
 .free-card button span { margin-left: 4px; }
-.profile-button { width: 100%; border: 0; border-top: 1px solid #292b26; background: none; padding: 15px 4px 0; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; }
+.profile-button { width: 100%; border: 0; border-top: 1px solid #292b26; background: none; padding: 15px 4px 0; display: flex; align-items: center; gap: 10px; text-align: left; text-decoration:none; color:inherit; cursor: pointer; }
 .avatar,.top-avatar { display: grid; place-items: center; border-radius: 50%; background: #aa7c59; color: white; font-weight: 700; }
 .avatar { width: 31px; height: 31px; font-size: 11px; }
 .profile-button b,.profile-button small { display: block; }.profile-button b { font-size: 10px; }.profile-button small { color: #888b83; font-size: 9px; margin-top: 4px; }
@@ -62,7 +62,7 @@ a { color: inherit; text-decoration: none; }
 .search-box input { flex: 1; min-width: 0; outline: none; border: 0; background: transparent; color: var(--text); font-size: 10px; }.search-box input::placeholder { color: #777a72; }
 kbd { color: #7d8077; font: 9px "DM Sans",sans-serif; border: 1px solid #3a3d36; border-radius: 3px; padding: 3px 4px; white-space: nowrap; }
 .icon-button { background: none; border: 0; color: #b6b9b1; font-size: 17px; cursor: pointer; position: relative; }.notification-button i { position: absolute; width: 4px; height: 4px; top: 1px; right: 0; background: var(--green); border-radius: 50%; }
-.top-avatar { width: 29px; height: 29px; border: 1px solid #ce9c70; font-size: 10px; cursor: pointer; }
+.top-avatar { width: 29px; height: 29px; border: 1px solid #ce9c70; font-size: 10px; text-decoration:none; cursor: pointer; }
 .mobile-brand { display: none; }
 .page-content { max-width: 1440px; margin: 0 auto; padding: 31px 5.2% 20px; }
 .welcome-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 23px; }

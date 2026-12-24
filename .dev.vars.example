@@ -1,0 +1,4 @@
+APP_ORIGIN=http://localhost:8787
+GITHUB_CLIENT_ID=your-github-oauth-client-id
+GITHUB_CLIENT_SECRET=your-github-oauth-client-secret
+SESSION_SECRET=replace-with-at-least-32-random-characters

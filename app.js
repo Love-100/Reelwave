@@ -79,6 +79,29 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
 }
 
+async function loadGitHubAccount() {
+  const accountLink = document.querySelector("#accountLink");
+  const headerAccount = document.querySelector("#headerAccount");
+  try {
+    const response = await fetch("/api/me", { credentials: "same-origin", cache: "no-store" });
+    if (!response.ok) return;
+    const { user } = await response.json();
+    if (!user || typeof user.login !== "string") return;
+    const displayName = typeof user.name === "string" && user.name.trim() ? user.name : user.login;
+    const initial = Array.from(displayName)[0]?.toUpperCase() || "G";
+    accountLink.href = "/auth/logout";
+    document.querySelector("#accountAvatar").textContent = initial;
+    document.querySelector("#accountName").textContent = displayName;
+    document.querySelector("#accountStatus").textContent = `@${user.login} · GitHub`;
+    document.querySelector("#accountMore").textContent = "↗";
+    headerAccount.href = "/auth/logout";
+    headerAccount.textContent = initial;
+    headerAccount.setAttribute("aria-label", `Signed in as ${displayName}; sign out`);
+  } catch (error) {
+    console.error("Could not load the GitHub account session:", error);
+  }
+}
+
 function openPlayer(film = films[0]) {
   document.querySelector("#modalTitle").textContent = `Player preview · ${film.title}`;
   document.querySelector("#modalDescription").textContent = `${film.description} ${film.credit} Licensed ${film.license}.`;
@@ -231,3 +254,16 @@ document.querySelector("#learnFree").addEventListener("click", () => showToast("
 
 renderFilms();
 renderSoundCloudEmbed();
+loadGitHubAccount();
+
+const authMessage = new URLSearchParams(window.location.search).get("auth_error");
+if (authMessage) {
+  const messages = {
+    access_denied: "GitHub sign-in was cancelled.",
+    configuration: "GitHub sign-in is not configured yet.",
+    invalid_state: "Sign-in could not be verified. Please try again.",
+    unavailable: "GitHub sign-in is temporarily unavailable."
+  };
+  showToast(messages[authMessage] || "GitHub sign-in could not be completed.");
+  window.history.replaceState({}, "", window.location.pathname);
+}
